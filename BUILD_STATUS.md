@@ -17,6 +17,9 @@ All 41 gateway/viewer tests and the local asset build pass. Protected preview
 `dpl_BYTx9PxAjSQ8MYfTokWsSdbLh7hu` is READY for merge commit
 `9b07f3f7c221948b1078c1396cdf3f5409d096fc`, with aliases
 `openremote-varubs-projects.vercel.app` and `openremote-xi.vercel.app`.
+Vercel SSO remains enabled for production deployment URLs and all previews.
+Direct unauthenticated requests to both stable aliases returned HTTP 200 under
+the current protection scope. Temporary verification share links were revoked.
 Production HTTP checks confirm the viewer is served by the gateway, the marker
 and unknown paths return 404, query parameters return 400, and `/v1/info` and
 `/healthz` return 503 `service_not_configured`. `/deployment-status` reports

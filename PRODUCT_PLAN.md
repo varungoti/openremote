@@ -66,11 +66,14 @@ and the local asset build pass. Protected preview
 `dbcc8719ef7ab6c3ce6d7690a7bb274dfbd29752`. Production deployment
 `dpl_BYTx9PxAjSQ8MYfTokWsSdbLh7hu` is READY and pinned to the merge commit.
 The `openremote-varubs-projects.vercel.app` and `openremote-xi.vercel.app`
-aliases resolve to the deployment; SSO protection remains enabled. The viewer
-works, the output marker and unknown paths return gateway 404s, and query
-parameters are rejected. Discovery and health return 503 because no coordinator
-is configured; `/deployment-status` reports `coordinatorConfigured: false`
-and `remoteAccessVerified: false`. Durable coordinator/TURN hosting and native
+aliases resolve to the deployment. Vercel SSO remains enabled for production
+deployment URLs and all previews; direct unauthenticated requests to these
+stable aliases returned HTTP 200, matching the current protection scope. The
+temporary verification share links were revoked. The viewer works, the output
+marker and unknown paths return gateway 404s, and query parameters are rejected.
+Discovery and health return 503 because no coordinator is configured;
+`/deployment-status` reports `coordinatorConfigured: false` and
+`remoteAccessVerified: false`. Durable coordinator/TURN hosting and native
 acceptance remain release gates; no end-to-end remote service is claimed.
 The earlier policy failure remains recorded in
 `evidence/vercel-deployment-0.8.0/deployment-attempt.json`.

@@ -14,7 +14,10 @@ matching and emits only an inert output marker. Production deployment
 `dpl_BYTx9PxAjSQ8MYfTokWsSdbLh7hu` is READY for merge commit
 `9b07f3f7c221948b1078c1396cdf3f5409d096fc` at
 `https://openremote-varubs-projects.vercel.app` and
-`https://openremote-xi.vercel.app`. SSO protection remains enabled.
+`https://openremote-xi.vercel.app`. Vercel SSO remains enabled for production
+deployment URLs and all previews; unauthenticated requests to the stable
+production aliases returned HTTP 200 under the current protection scope.
+Temporary verification share links were revoked.
 
 The gateway is deployed, but the project has no configured coordinator.
 `/v1/info` and `/healthz` return `service_not_configured`, while
