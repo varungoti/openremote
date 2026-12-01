@@ -91,7 +91,7 @@ test('viewer uses explicit files and GET/HEAD only with CSP and no query credent
     assert.equal((await gateway(post(path))).status, 405);
     assert.equal((await gateway(request(path + '?pin=654321'))).status, 400);
   }
-  for (const path of ['/connect/index.html', '/connect/missing.js', '/api/gateway', '/.env',
+  for (const path of ['/connect/index.html', '/connect/missing.js', '/api/gateway', '/gateway-output.txt', '/.env',
     '/v1/admin/hosts/' + ID + '/revoke', '/v1/devices/enroll', '/mcp', '/connect/%2fapp.js']) {
     assert.equal((await gateway(request(path))).status, 404, path);
   }

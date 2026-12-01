@@ -1,17 +1,35 @@
 # OpenRemote 0.8.0 — build and release status
 
-20 November 2026. **Engineering verification passed. Commercial release remains
+1 December 2026. **Engineering verification passed. Commercial release remains
 blocked. No 0.8 customer installer has been issued.**
 
 ## Vercel deployment follow-up
 
+### Current project and deployment status
+
+Integration deployments are enabled for the authorized `openremote` project,
+and project SSO protection remains enabled. The latest production deployment,
+`dpl_G9tP5w5Ymhogno1AVpEx4ccWw5sB`, failed with
+`STATIC_BUILD_EMPTY_OUT_DIR`: Vercel rejected the intentionally empty
+`public` output directory. The source fix routes every request to the gateway
+before static-file matching and adds a non-sensitive output marker. All 41
+gateway/viewer tests and the local asset build pass. Protected preview
+`dpl_CRnw95N1AXtWsmnjzs6sRcrfBJWd` is READY for commit
+`dbcc8719ef7ab6c3ce6d7690a7bb274dfbd29752`; marker, unknown, viewer and API
+routes were verified through the gateway. Production deployment pinned to the
+merge commit, production aliases and HTTP verification remain required. This
+web deployment does not establish coordinator, TURN relay, native client or
+end-to-end remote desktop readiness.
+
+### Earlier CLI-policy attempt
+
 The connected Vercel team now has an `openremote` project configured for the
-Node 24 viewer/gateway implementation. The production attempt
+Node 24 viewer/gateway implementation. The earlier production attempt
 `dpl_Dmf2psGm2bR33KLaWSUdgGdYNR6s` is **BLOCKED**, before any build events.
 Vercel's exact reason is: **"integration deployments are not allowed in
 production. Only CLI deployments are allowed."** There is no authenticated
-Vercel CLI session in this workspace. The deployment-source policy was not
-changed. The assigned URL must not be presented as a live application.
+Vercel CLI session in that earlier environment. The assigned URL was not a live
+application at that time.
 
 The implemented gateway serves the real browser controller, checks discovery
 before accepting credentials, and requires fixed HTTPS upstream configuration

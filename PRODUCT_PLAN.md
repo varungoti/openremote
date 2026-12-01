@@ -52,11 +52,22 @@ as verified people. A view-only connection never silently acquires input rights.
 
 ### 1. Restore a real deployable service
 
-The authorized Vercel project and viewer/gateway source are prepared. The first
-production attempt was blocked by a policy allowing CLI deployments only; the
-connected integration route cannot publish under that policy. Complete an
-authenticated CLI deployment or obtain an explicit project-level policy change
-before resubmitting. No live website is claimed. The exact attempt is recorded in
+The authorized Vercel project and viewer/gateway source are prepared. As of
+1 December 2026, the integration deployment source is enabled and SSO protection
+remains enabled. Production deployment
+`dpl_G9tP5w5Ymhogno1AVpEx4ccWw5sB` fails with
+`STATIC_BUILD_EMPTY_OUT_DIR`: the build intentionally leaves `public` empty,
+while Vercel requires a nonempty output directory. The source fix is implemented
+on `codex/vercel-output-gateway-routing`: a Vercel custom catch-all route sends
+every path to the gateway before static-file matching, and the builder emits
+only a non-sensitive output marker. All 41 gateway/viewer tests and the local
+asset build pass. Protected preview `dpl_CRnw95N1AXtWsmnjzs6sRcrfBJWd` is READY
+for commit `dbcc8719ef7ab6c3ce6d7690a7bb274dfbd29752`. Requests to the marker
+and unknown paths returned gateway 404s; the viewer routes served through the
+gateway; discovery and health remained 503 because no coordinator is configured.
+Production deployment pinned to the merge commit and production alias checks
+remain outstanding. No live service is currently claimed.
+The earlier policy failure remains recorded in
 `evidence/vercel-deployment-0.8.0/deployment-attempt.json`.
 
 Use Vercel for the browser viewer and public HTTPS gateway. Provide durable

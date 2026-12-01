@@ -1,10 +1,12 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const productionAssets = path.resolve(projectRoot, '../../server/internal/webclient/assets');
+const publicOutputMarker = 'gateway-output.txt';
+const publicOutputMarkerContent = 'OpenRemote gateway output marker. All requests must pass through the gateway.\n';
 
 function replaceOnce(source, before, after) {
   if (source.split(before).length !== 2) throw new Error('The production viewer markup changed; review the readiness gate before building.');
@@ -18,8 +20,12 @@ export async function buildViewer({ outputRoot = path.join(projectRoot, 'dist'),
   const target = path.join(outputRoot, 'connect');
   await mkdir(target, { recursive: true });
   // The gateway serves these assets with its exact URL/method/header rules.
-  // Vercel's static output stays empty so it cannot bypass those checks.
   await mkdir(publicRoot, { recursive: true });
+  const publicEntries = await readdir(publicRoot, { withFileTypes: true });
+  if (publicEntries.some(entry => entry.name !== publicOutputMarker || !entry.isFile())) {
+    throw new Error('The public output directory may contain only its gateway marker.');
+  }
+  await writeFile(path.join(publicRoot, publicOutputMarker), publicOutputMarkerContent);
   const files = new Map(await Promise.all(['app.js', 'core.mjs', 'style.css'].map(async name =>
     [name, await readFile(path.join(productionAssets, name))])));
   let html = await readFile(path.join(productionAssets, 'index.html'), 'utf8');
