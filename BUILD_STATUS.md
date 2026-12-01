@@ -13,9 +13,12 @@ and project SSO protection remains enabled. The latest production deployment,
 `STATIC_BUILD_EMPTY_OUT_DIR`: Vercel rejected the intentionally empty
 `public` output directory. The source fix routes every request to the gateway
 before static-file matching and adds a non-sensitive output marker. All 41
-gateway/viewer tests and the local asset build pass. A READY deployment,
-protected alias/HTTP verification and production promotion are still required.
-This web deployment does not establish coordinator, TURN relay, native client or
+gateway/viewer tests and the local asset build pass. Protected preview
+`dpl_CRnw95N1AXtWsmnjzs6sRcrfBJWd` is READY for commit
+`dbcc8719ef7ab6c3ce6d7690a7bb274dfbd29752`; marker, unknown, viewer and API
+routes were verified through the gateway. Production deployment pinned to the
+merge commit, production aliases and HTTP verification remain required. This
+web deployment does not establish coordinator, TURN relay, native client or
 end-to-end remote desktop readiness.
 
 ### Earlier CLI-policy attempt

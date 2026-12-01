@@ -61,9 +61,12 @@ while Vercel requires a nonempty output directory. The source fix is implemented
 on `codex/vercel-output-gateway-routing`: a Vercel custom catch-all route sends
 every path to the gateway before static-file matching, and the builder emits
 only a non-sensitive output marker. All 41 gateway/viewer tests and the local
-asset build pass. A protected Vercel preview must still establish that the
-marker URL and key routes reach the gateway before production promotion. No
-live website is currently claimed.
+asset build pass. Protected preview `dpl_CRnw95N1AXtWsmnjzs6sRcrfBJWd` is READY
+for commit `dbcc8719ef7ab6c3ce6d7690a7bb274dfbd29752`. Requests to the marker
+and unknown paths returned gateway 404s; the viewer routes served through the
+gateway; discovery and health remained 503 because no coordinator is configured.
+Production deployment pinned to the merge commit and production alias checks
+remain outstanding. No live service is currently claimed.
 The earlier policy failure remains recorded in
 `evidence/vercel-deployment-0.8.0/deployment-attempt.json`.
 
