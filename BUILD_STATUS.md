@@ -8,17 +8,20 @@ blocked. No 0.8 customer installer has been issued.**
 ### Current project and deployment status
 
 Integration deployments are enabled for the authorized `openremote` project,
-and project SSO protection remains enabled. The latest production deployment,
-`dpl_G9tP5w5Ymhogno1AVpEx4ccWw5sB`, failed with
-`STATIC_BUILD_EMPTY_OUT_DIR`: Vercel rejected the intentionally empty
-`public` output directory. The source fix routes every request to the gateway
-before static-file matching and adds a non-sensitive output marker. All 41
-gateway/viewer tests and the local asset build pass. Protected preview
-`dpl_CRnw95N1AXtWsmnjzs6sRcrfBJWd` is READY for commit
-`dbcc8719ef7ab6c3ce6d7690a7bb274dfbd29752`; marker, unknown, viewer and API
-routes were verified through the gateway. Production deployment pinned to the
-merge commit, production aliases and HTTP verification remain required. This
-web deployment does not establish coordinator, TURN relay, native client or
+and project SSO protection remains enabled. Earlier production deployment
+`dpl_G9tP5w5Ymhogno1AVpEx4ccWw5sB` failed with
+`STATIC_BUILD_EMPTY_OUT_DIR`; the source fix routes every request to the
+gateway before static-file matching and adds one non-sensitive output marker.
+All 41 gateway/viewer tests and the local asset build pass. Protected preview
+`dpl_CRnw95N1AXtWsmnjzs6sRcrfBJWd` reached READY. Production deployment
+`dpl_BYTx9PxAjSQ8MYfTokWsSdbLh7hu` is READY for merge commit
+`9b07f3f7c221948b1078c1396cdf3f5409d096fc`, with aliases
+`openremote-varubs-projects.vercel.app` and `openremote-xi.vercel.app`.
+Production HTTP checks confirm the viewer is served by the gateway, the marker
+and unknown paths return 404, query parameters return 400, and `/v1/info` and
+`/healthz` return 503 `service_not_configured`. `/deployment-status` reports
+`coordinatorConfigured: false` and `remoteAccessVerified: false`. This web
+deployment does not establish coordinator, TURN relay, native client or
 end-to-end remote desktop readiness.
 
 ### Earlier CLI-policy attempt

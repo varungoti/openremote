@@ -57,16 +57,21 @@ The authorized Vercel project and viewer/gateway source are prepared. As of
 remains enabled. Production deployment
 `dpl_G9tP5w5Ymhogno1AVpEx4ccWw5sB` fails with
 `STATIC_BUILD_EMPTY_OUT_DIR`: the build intentionally leaves `public` empty,
-while Vercel requires a nonempty output directory. The source fix is implemented
-on `codex/vercel-output-gateway-routing`: a Vercel custom catch-all route sends
-every path to the gateway before static-file matching, and the builder emits
-only a non-sensitive output marker. All 41 gateway/viewer tests and the local
-asset build pass. Protected preview `dpl_CRnw95N1AXtWsmnjzs6sRcrfBJWd` is READY
-for commit `dbcc8719ef7ab6c3ce6d7690a7bb274dfbd29752`. Requests to the marker
-and unknown paths returned gateway 404s; the viewer routes served through the
-gateway; discovery and health remained 503 because no coordinator is configured.
-Production deployment pinned to the merge commit and production alias checks
-remain outstanding. No live service is currently claimed.
+while Vercel requires a nonempty output directory. The source fix is merged to
+`main` as `9b07f3f7c221948b1078c1396cdf3f5409d096fc`: a Vercel custom catch-all
+route sends every path to the gateway before static-file matching, and the
+builder emits only a non-sensitive output marker. All 41 gateway/viewer tests
+and the local asset build pass. Protected preview
+`dpl_CRnw95N1AXtWsmnjzs6sRcrfBJWd` reached READY for runtime commit
+`dbcc8719ef7ab6c3ce6d7690a7bb274dfbd29752`. Production deployment
+`dpl_BYTx9PxAjSQ8MYfTokWsSdbLh7hu` is READY and pinned to the merge commit.
+The `openremote-varubs-projects.vercel.app` and `openremote-xi.vercel.app`
+aliases resolve to the deployment; SSO protection remains enabled. The viewer
+works, the output marker and unknown paths return gateway 404s, and query
+parameters are rejected. Discovery and health return 503 because no coordinator
+is configured; `/deployment-status` reports `coordinatorConfigured: false`
+and `remoteAccessVerified: false`. Durable coordinator/TURN hosting and native
+acceptance remain release gates; no end-to-end remote service is claimed.
 The earlier policy failure remains recorded in
 `evidence/vercel-deployment-0.8.0/deployment-attempt.json`.
 

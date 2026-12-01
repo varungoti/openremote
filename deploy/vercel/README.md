@@ -6,14 +6,21 @@ Internet relay. A deployed viewer is not proof of a working remote session.
 
 ## Current deployment status
 
-The `openremote` project exists in `varubs-projects`. Its latest production
+The `openremote` project exists in `varubs-projects`. Its earlier production
 attempt, `dpl_G9tP5w5Ymhogno1AVpEx4ccWw5sB`, failed with
 `STATIC_BUILD_EMPTY_OUT_DIR` because Vercel requires a nonempty output
-directory. Integration deployments are now enabled for the project; SSO
-protection remains enabled. The source fix sends all requests through the
-gateway before static-file routing and emits only an inert output marker.
-Production is not live until the repaired deployment reaches READY and its
-aliases and HTTP behavior pass verification.
+directory. The fix routes all requests through the gateway before static-file
+matching and emits only an inert output marker. Production deployment
+`dpl_BYTx9PxAjSQ8MYfTokWsSdbLh7hu` is READY for merge commit
+`9b07f3f7c221948b1078c1396cdf3f5409d096fc` at
+`https://openremote-varubs-projects.vercel.app` and
+`https://openremote-xi.vercel.app`. SSO protection remains enabled.
+
+The gateway is deployed, but the project has no configured coordinator.
+`/v1/info` and `/healthz` return `service_not_configured`, while
+`/deployment-status` reports `coordinatorConfigured: false` and
+`remoteAccessVerified: false`. A working remote session still requires the
+durable coordinator, TURN relay and native-client acceptance.
 
 The earlier CLI-policy failure remains documented in
 `evidence/vercel-deployment-0.8.0/deployment-attempt.json`.
