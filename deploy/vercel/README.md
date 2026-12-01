@@ -6,17 +6,17 @@ Internet relay. A deployed viewer is not proof of a working remote session.
 
 ## Current deployment status
 
-The `openremote` project exists in `varubs-projects`. Production attempt
-`dpl_Dmf2psGm2bR33KLaWSUdgGdYNR6s` was blocked before build by this exact policy:
-**"integration deployments are not allowed in production. Only CLI deployments
-are allowed."** No authenticated CLI session is available in the workspace.
-The source policy remains unchanged. The assigned
-`https://openremote-varubs-projects.vercel.app` address is not a live application.
-The retained receipt is `evidence/vercel-deployment-0.8.0/deployment-attempt.json`.
+The `openremote` project exists in `varubs-projects`. Its latest production
+attempt, `dpl_G9tP5w5Ymhogno1AVpEx4ccWw5sB`, failed with
+`STATIC_BUILD_EMPTY_OUT_DIR` because Vercel requires a nonempty output
+directory. Integration deployments are now enabled for the project; SSO
+protection remains enabled. The source fix sends all requests through the
+gateway before static-file routing and emits only an inert output marker.
+Production is not live until the repaired deployment reaches READY and its
+aliases and HTTP behavior pass verification.
 
-Resolve publication using an authenticated CLI under the allowed policy, or an
-explicitly authorized project-level change allowing the integration deployment.
-Rechecking the same blocked integration request without that change is not a fix.
+The earlier CLI-policy failure remains documented in
+`evidence/vercel-deployment-0.8.0/deployment-attempt.json`.
 
 ## Build and verify
 
@@ -31,9 +31,12 @@ npm test
 
 The build copies the production controller, protocol decoder and CSS unchanged
 from `server/internal/webclient/assets`. It adds a readiness gate to the HTML.
-Generated assets stay in the Function bundle; the static `public` directory is
-empty. Every viewer request passes explicit URL/method checks, no-store and the
-same CSP as the coordinator viewer. No query-based credential import exists.
+Generated assets stay in the Function bundle. The static `public` directory
+contains only `gateway-output.txt`, an inert marker required by Vercel. The
+custom catch-all route dispatches every URL to the Function before static-file
+matching, including requests for that marker. The gateway applies explicit
+URL/method checks, no-store and the same CSP as the coordinator viewer. No
+query-based credential import exists.
 
 Configure the Vercel project with root directory `deploy/vercel`, Node 24,
 framework Other, and source files outside the root directory enabled. The

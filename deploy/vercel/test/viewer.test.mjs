@@ -3,7 +3,7 @@
 // admission tests, not proof of a live desktop, relay, or browser rendering.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -115,12 +115,17 @@ async function timedGate() {
   return { createGate: boot.namespace.createViewerReadinessGate, timers };
 }
 
-test('build preserves production controller bytes, disables entry before JS, and leaves public empty', async () => {
+test('build preserves production controller bytes, disables entry before JS, and emits only the gateway marker', async () => {
   for (const name of ['app.js', 'core.mjs', 'style.css']) {
     assert.deepEqual(await readFile(built(name)), await readFile(path.join(sourceRoot, name)));
   }
   assert.deepEqual(await readFile(built('boot.mjs')), await readFile(path.join(projectRoot, 'web/boot.mjs')));
-  assert.deepEqual(await readdir(publicRoot), []);
+  assert.deepEqual(await readdir(publicRoot), ['gateway-output.txt']);
+  assert.equal(await readFile(path.join(publicRoot, 'gateway-output.txt'), 'utf8'),
+    'OpenRemote gateway output marker. All requests must pass through the gateway.\n');
+  const vercelConfig = JSON.parse(await readFile(path.join(projectRoot, 'vercel.json'), 'utf8'));
+  assert.deepEqual(vercelConfig.routes, [{ src: '/(.*)', dest: '/api/gateway' }]);
+  assert.equal(Object.hasOwn(vercelConfig, 'rewrites'), false);
   assert.match(html, /<script type="module" src="\/connect\/boot\.mjs"><\/script>/);
   assert.doesNotMatch(html, /<script[^>]*src="\/connect\/app\.js"/);
   for (const id of ['code', 'pin', 'connect']) assert.match(html, new RegExp('<(?:input|button)\\b[^>]*id="' + id + '"[^>]*\\bdisabled\\b'));
@@ -130,6 +135,17 @@ test('build preserves production controller bytes, disables entry before JS, and
   assert.doesNotMatch(html, /One code\. One session\./);
   assert.match(html, /choose Activate Connection, set your PIN, then activate access/);
   assert.doesNotMatch(html, /<input[^>]*(?:server-url|endpoint|server-address)/i);
+});
+
+test('build refuses additional public files that could bypass gateway admission', async () => {
+  const unsafeRoot = path.join(scratch, 'unsafe-public');
+  await mkdir(unsafeRoot);
+  await writeFile(path.join(unsafeRoot, 'unreviewed.html'), '<main>static</main>');
+  await assert.rejects(buildViewer({
+    outputRoot: path.join(scratch, 'unsafe-dist'),
+    publicRoot: unsafeRoot,
+  }), /public output directory may contain only its gateway marker/);
+  assert.deepEqual(await readdir(unsafeRoot), ['unreviewed.html']);
 });
 
 test('unbound 503 does not collect a PIN, load the controller, or submit an authentication request', async () => {

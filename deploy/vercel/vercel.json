@@ -10,7 +10,7 @@
       "includeFiles": "dist/connect/**"
     }
   },
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/api/gateway" }
+  "routes": [
+    { "src": "/(.*)", "dest": "/api/gateway" }
   ]
 }
